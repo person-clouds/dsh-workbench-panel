@@ -64,8 +64,8 @@ cd /home/zh/www && ./scripts/check.sh --repo dsh-workbench-panel
 
 待完成（需用户环境）：
 
-- [ ] web profile 安装 link 并重启 `dsh web`，实测三页签、搜索、高亮、编辑保存/撤销与 `☰ 文件` 面板；
-- [ ] 本机灰度观察 1 天后，按 [`PUBLISHING.md`](/home/zh/www/dsh-workbench-panel/PUBLISHING.md) 发布 `0.2.0`（npm / GitHub Release / 市场条目同批）；
+- [x] web profile 已装 link（`/home/zh/.dsh/profiles/web/package.json`）并重启 `dsh web`；三页签、搜索、高亮、编辑保存与 `☰ 文件` 面板已实测（2026-11-27 真机复验）；撤销、标签草稿等交互项尚未逐项复跑（计划 11-25「浏览器验收 17/17」已撤销，不作为证据）；
+- [ ] 按 [`PUBLISHING.md`](/home/zh/www/dsh-workbench-panel/PUBLISHING.md) 发布 `0.2.0`（npm / GitHub Release / 市场条目同批），需用户执行 `npm publish`（2FA）；
 - [x] npm 发布 `0.1.0`、`0.1.1`（2026-11-22，`npm view dsh-workbench-panel version` = `0.1.1`）；安装命令 `dsh plugin --profile web add dsh-workbench-panel`；
 - [x] 建仓满 24 小时后按 `PUBLISHING.md` 提交市场 PR：<https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/18074>（2026-11-23，单文件 diff）。
 
