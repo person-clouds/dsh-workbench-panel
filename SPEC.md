@@ -7,7 +7,7 @@ status: current
 
 ## 目标
 
-把 DSH 的工作区、仓库文件树与 blob、Markdown 文档索引收进同一个 Web 侧栏面板，并提供仓库内搜索、只读高亮与**受开关约束的单文件编辑**，以及显式会话归档。不新开端口、不启动第二个 DSH Host。
+把 DSH 的工作区、仓库文件树与 blob、文档索引收进同一个 Web 侧栏面板，并提供仓库内搜索、只读高亮与**受开关约束的单文件编辑**，以及显式会话归档。不新开端口、不启动第二个 DSH Host。
 
 ## 用户
 
@@ -42,10 +42,10 @@ status: current
 |---|---|---|
 | `workspaces` | `offset`、`limit`、`sort`、`dir` | 工作区卡片（标题、路径、创建时间、git 标记），`total`/`hasMore` |
 | `docRepos` | `offset`、`limit`、`sort`、`dir` | 文档页可选仓库页 |
-| `docs` | `repo=<id>`（可选） | 按仓库分组的 Markdown 索引（`path`、`title`） |
-| `repos` | `offset`、`limit`、`sort`、`dir` | 代码页仓库页，默认按更新时间倒序 |
+| `docs` | `repo=<id>`（可选） | 按仓库分组的文档索引（`path`、`title`），扩展名白名单 `.md/.markdown/.json/.yaml/.yml/.csv/.txt/.toml` |
+| `repos` | `offset`、`limit`、`sort`、`dir` | 代码页仓库页，默认按更新时间倒序；工作树仓库附 `changes`/`changeTotal`/`changesTruncated`/`diffStat` |
 | `tree` | `repo=<id>`、`path` | 该层全部目录项（目录在前）与 `total`；不接受 `offset`/`limit`，无 `hasMore` |
-| `blob` | `repo=<id>`、`path` | 文件内容；超大/二进制返回提示而非内联；附 `mtimeMs`、`editable`、`tokens`（高亮行） |
+| `blob` | `repo=<id>`、`path` | 文件内容；超大/二进制返回提示而非内联；附 `mtimeMs`、`editable`、`isDoc`、`tokens`（高亮行） |
 | `search` | `repo=<id>`、`q`（2–200 字符）、`mode=name\|content\|both`、`offset`、`limit` | 文件名/内容命中 `{path, line, column, text}`，单次上限 500 条 |
 
 - 写接口（全部 POST，JSON body）：

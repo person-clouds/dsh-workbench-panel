@@ -13,6 +13,8 @@
   "commits": "最近提交",
   "dirCount": "{n} 个目录",
   "dirty": "{n} 个未提交",
+  "changesTitle": "{n} 个文件改动",
+  "changesTruncated": "另有 {n} 条改动未显示（最多列 50 条）。",
   "cancel": "取消",
   "closeTab": "关闭标签",
   "confirmSave": "确认保存？",
@@ -42,7 +44,7 @@
   "searchTotal": "{n} 条命中",
   "searchTruncated": "已达上限",
   "unsavedConfirm": "有未保存的改动，继续将丢弃。",
-  "docFile": "Markdown 文档",
+  "docFile": "文档文件",
   "docsCount": "{n} 篇",
   "docsRepoCount": "{n} 个仓库",
   "docsRepoHint": "先选择仓库，再按目录层级展开文档。",
@@ -61,7 +63,7 @@
   "navDocs": "文档",
   "navRepos": "仓库",
   "navWorkspaces": "工作区",
-  "noDocs": "没有可读的 Markdown 文档。",
+  "noDocs": "没有可读的文档。",
   "noRepos": "没有可用的仓库。",
   "openRepo": "浏览仓库",
   "panel": "DSH 工作台",
@@ -86,5 +88,6 @@
   "editHint": "Tab 插入两个空格；Ctrl/Cmd+Z 为浏览器原生撤销。",
   "previewMode": "预览",
   "docsReadOnlyHint": "当前为渲染预览，点「编辑源文」可改 Markdown 正文。",
+  "docReadOnlyHint": "当前为只读预览；Markdown 可点「编辑源文」修改正文，其他类型仅查看。",
   "saving": "保存中…"
 }

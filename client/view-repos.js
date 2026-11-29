@@ -136,6 +136,19 @@ function RepoCard({ repo, t, onOpen }) {
           h('dt', null, t('head')), h('dd', { className: 'sawb-mono', title: repo.subject || '' }, `${repo.head || '—'}${repo.subject ? ` · ${repo.subject}` : ''}`),
           h('dt', null, t('repoPath')), h('dd', { className: 'sawb-mono', title: repo.path }, repo.path),
           repo.dirty ? h(React.Fragment, null, h('dt', null, ' '), h('dd', null, badge(t('dirty', { n: repo.dirty }), 'live'))) : null),
+    // 逐文件改动与 diff 摘要：大仓库只列前 50 条，超出时提示剩余条数。
+    repo.changes && repo.changes.length > 0
+      ? h('div', null,
+          h('div', { className: 'sawb-meta' }, t('changesTitle', { n: repo.changeTotal || repo.changes.length })),
+          h('ul', { className: 'sawb-change-list' },
+            repo.changes.slice(0, 8).map(change => h('li', { key: change.path },
+              h('span', { className: 'sawb-change-code' }, change.code),
+              h('span', { className: 'sawb-change-path', title: change.path }, change.path)))),
+          repo.changesTruncated
+            ? h('div', { className: 'sawb-meta' }, t('changesTruncated', { n: Math.max(0, (repo.changeTotal || 0) - repo.changes.length) }))
+            : null,
+          repo.diffStat ? h('pre', { className: 'sawb-diffstat' }, repo.diffStat) : null)
+      : null,
     repo.commits && repo.commits.length > 0
       ? h('div', null,
           h('div', { className: 'sawb-meta' }, t('commits')),

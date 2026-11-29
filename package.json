@@ -2,7 +2,7 @@
   "name": "dsh-workbench-panel",
   "version": "0.2.0",
   "type": "module",
-  "description": "DSH Web 可看可改工作台：一个侧栏面板查看工作区/会话、仓库文件树与 blob、Markdown 文档索引，支持仓库内搜索、只读高亮与受开关约束的单文件编辑，并显式归档会话。",
+  "description": "DSH Web 可看可改工作台：一个侧栏面板以三页签查看工作区、仓库改动与文档内容，支持仓库内搜索、只读高亮、逐文件 git 状态与 diff 摘要，以及受开关约束的单文件编辑。",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js"

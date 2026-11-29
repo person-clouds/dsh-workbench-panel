@@ -7,13 +7,13 @@ status: current
 
 # DSH 可看可改工作台（dsh-workbench-panel）
 
-DSH Web 可看可改工作台：一个侧栏面板查看工作区、仓库文件树与 blob、Markdown 文档索引，支持仓库内搜索、只读高亮与单文件编辑，并显式归档会话。面板本身不展示会话。
+DSH Web 可看可改工作台：一个侧栏面板查看工作区、仓库文件树与 blob、文档索引，支持仓库内搜索、只读高亮与单文件编辑，并显式归档会话。面板本身不展示会话。
 
 ## 先说最要紧的
 
 - 写受开关约束：代码页可保存单个文本文件（`writeEnabled` 默认 `true`，置 `false` 即回到只读档）；不新建/改名/删除文件、不做 git 提交、不写仓库外路径。
 - 高亮不加重型 IDE：复用 DSH 前端自带的 shiki 与主题令牌（启动预载全部 59 个语法块，约 2 秒 / 280KB，覆盖 21 种语言），编辑用原生 `<textarea>` 叠只读高亮层，零新依赖；某语法块加载失败只让该语言回退纯文本。
-- 三页签：工作区看工作区卡片，文档看 Markdown 索引与正文，代码看文件树（每层全部展开）与 blob。
+- 三页签：工作区看工作区卡片，文档看 Markdown 与其他纯文本（json/yaml/csv/txt/toml）索引与正文，代码看文件树（每层全部展开）与 blob，仓库卡片带逐文件 git 状态与 diff 摘要。
 - 不配置也能用：`repos` 留空时只展示 `workspaceRegistry` 自动识别的工作区与仓库。
 - 与 npm 上的 `dsh-workbench`（`lee259/dsh-workbench`）是两个项目；本包不做 SA 工单/控制、不注入提示词、不监听 `session/event`、不改会话标题。
 - 前提：DSH Web，Node ≥22.5（`engines`）。
@@ -35,8 +35,8 @@ dsh plugin --profile web add dsh-workbench-panel
 ## 功能
 
 1. **工作区页**：只读取 `ctx.workspaceRegistry` 的工作区（标题、路径、创建时间、git 标记）；不展示会话、不提供未归档/已归档过滤与未分组桶。
-2. **文档页**：先从 `docRepos` 选仓库，再按需加载该仓 Markdown 索引；目录默认收起、逐层展开，点文档用 blob 视图读正文；顶部 `编辑源文` 切到叠层编辑器改 Markdown 正文（`保存` 走两步确认 + `mtimeMs` 乐观锁），`预览` 切回渲染。
-3. **代码页**：插件 `repos` 配置 + `workspaceRegistry` 自动识别的仓库；文件树逐层加载且**每层全部展示（不分页）**、blob 只读查看，支持 `git` 与 `worktree` 两种模式。
+2. **文档页**：先从 `docRepos` 选仓库，再按需加载该仓文档索引（`.md/.markdown/.json/.yaml/.yml/.csv/.txt/.toml`）；目录默认收起、逐层展开，点文档用 blob 视图读正文；Markdown 顶部 `编辑源文` 切到叠层编辑器改正文（`保存` 走两步确认 + `mtimeMs` 乐观锁），`预览` 切回渲染；其他类型走只读代码视图，不提供编辑。
+3. **代码页**：插件 `repos` 配置 + `workspaceRegistry` 自动识别的仓库；文件树逐层加载且**每层全部展示（不分页）**、blob 只读查看，支持 `git` 与 `worktree` 两种模式；工作树仓库卡片展示逐文件状态（`git status`，最多 50 条）与 `git diff --stat` 摘要。
 4. **显式归档**：`POST /api/archive` 调用 `workspaceRegistry.archiveSession()`，幂等；不删除会话日志或目录（面板不再有会话卡片，归档接口保留给脚本与外部调用）。
 5. **只读接口**：`GET /dsh-workbench-panel/api?view=...` 提供 `workspaces`、`docRepos`、`docs`、`repos`、`tree`、`blob`（`sessions`/`repoSessions` 已下线）；工作区与仓库列表用 `offset`/`limit`（上限 50）并返回 `total`/`hasMore`，`tree` 不分页、一次返回该层全部子项。
 6. **写接口**：`POST /dsh-workbench-panel/api/archive`（会话归档）、`/api/write`（`{ repo, path, text, expectMtimeMs }` 覆盖单个工作区文本文件，`mtimeMs` 过期返回 409）、`/api/revert`（`{ repo, path }` 用 `git checkout --` 恢复单文件）；登录态与来源校验沿用 DSH Connection（未登录 401，不受信来源 403），`writeEnabled=false` 时写与撤销都 403。

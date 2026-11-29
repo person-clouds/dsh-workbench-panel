@@ -33,6 +33,8 @@ const SAWB_ZH = {
   "commits": "最近提交",
   "dirCount": "{n} 个目录",
   "dirty": "{n} 个未提交",
+  "changesTitle": "{n} 个文件改动",
+  "changesTruncated": "另有 {n} 条改动未显示（最多列 50 条）。",
   "cancel": "取消",
   "closeTab": "关闭标签",
   "confirmSave": "确认保存？",
@@ -43,6 +45,7 @@ const SAWB_ZH = {
   "editHint": "Tab 插入两个空格；Ctrl/Cmd+Z 为浏览器原生撤销。",
   "previewMode": "预览",
   "docsReadOnlyHint": "当前为渲染预览，点「编辑源文」可改 Markdown 正文。",
+  "docReadOnlyHint": "当前为只读预览；Markdown 可点「编辑源文」修改正文，其他类型仅查看。",
   "saving": "保存中…",
   "editConflict": "文件已被外部修改（{message}），请重载后重试。",
   "editing": "编辑中",
@@ -68,7 +71,7 @@ const SAWB_ZH = {
   "searchTotal": "{n} 条命中",
   "searchTruncated": "已达上限",
   "unsavedConfirm": "有未保存的改动，继续将丢弃。",
-  "docFile": "Markdown 文档",
+  "docFile": "文档文件",
   "docsCount": "{n} 篇",
   "docsRepoCount": "{n} 个仓库",
   "docsRepoHint": "先选择仓库，再按目录层级展开文档。",
@@ -87,7 +90,7 @@ const SAWB_ZH = {
   "navDocs": "文档",
   "navRepos": "仓库",
   "navWorkspaces": "工作区",
-  "noDocs": "没有可读的 Markdown 文档。",
+  "noDocs": "没有可读的文档。",
   "noRepos": "没有可用的仓库。",
   "openRepo": "浏览仓库",
   "panel": "DSH 工作台",
@@ -128,7 +131,9 @@ const SAWB_EN = {
   "confirmSave": "Confirm save?",
   "dirCount": "{n} dirs",
   "dirty": "{n} uncommitted",
-  "docFile": "Markdown document",
+  "changesTitle": "{n} changed files",
+  "changesTruncated": "{n} more changes not shown (max 50).",
+  "docFile": "Document file",
   "docsCount": "{n} docs",
   "docsRepoCount": "{n} repos",
   "docsRepoHint": "Pick a repository, then expand its docs by folder.",
@@ -141,6 +146,7 @@ const SAWB_EN = {
   "editHint": "Tab inserts two spaces; Ctrl/Cmd+Z uses the native undo stack.",
   "previewMode": "Preview",
   "docsReadOnlyHint": "Rendered preview; click \"Edit source\" to change the Markdown.",
+  "docReadOnlyHint": "Read-only preview; Markdown can be edited via \"Edit source\", other types are view-only.",
   "saving": "Saving…",
   "editConflict": "File changed outside this editor ({message}); reload and retry.",
   "editing": "Editing",
@@ -160,7 +166,7 @@ const SAWB_EN = {
   "navDocs": "Docs",
   "navRepos": "Repos",
   "navWorkspaces": "Workspaces",
-  "noDocs": "No readable Markdown documents.",
+  "noDocs": "No readable documents.",
   "noRepos": "No repository available.",
   "notEditable": "This file is not editable (git mode, binary, too large or non-text).",
   "openRepo": "Browse repository",
@@ -269,6 +275,11 @@ const SAWB_CSS = `
 .sawb-repo-info { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 12px; }
 .sawb-repo-info dt { color: var(--dsw-alias-label-secondary); }
 .sawb-repo-info dd { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sawb-change-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; max-height: 150px; overflow: auto; font-size: 12px; }
+.sawb-change-list li { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.sawb-change-code { flex: 0 0 auto; min-width: 20px; text-align: center; padding: 0 4px; border-radius: 4px; background: var(--dsw-alias-bg-layer-2); font-family: var(--dsw-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 11px; }
+.sawb-change-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sawb-diffstat { margin: 6px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--dsw-alias-bg-layer-2); font-family: var(--dsw-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 11px; white-space: pre-wrap; max-height: 160px; overflow: auto; }
 .sawb-repo-card .sawb-foot-line { margin-top: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .sawb-tree { width: 100%; box-sizing: border-box; border: 1px solid var(--dsw-alias-border-l1); border-radius: 10px; overflow: hidden; background: var(--dsw-alias-bg-layer-1); }
 .sawb-tree-row { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; border-top: 1px solid var(--dsw-alias-border-l1); background: transparent; color: inherit; font: inherit; padding: 9px 14px; text-align: left; cursor: pointer; }
@@ -715,6 +726,19 @@ window.__ModuleLoader__.load({
               h('dt', null, t('head')), h('dd', { className: 'sawb-mono', title: repo.subject || '' }, `${repo.head || '—'}${repo.subject ? ` · ${repo.subject}` : ''}`),
               h('dt', null, t('repoPath')), h('dd', { className: 'sawb-mono', title: repo.path }, repo.path),
               repo.dirty ? h(React.Fragment, null, h('dt', null, ' '), h('dd', null, badge(t('dirty', { n: repo.dirty }), 'live'))) : null),
+        // 逐文件改动与 diff 摘要：大仓库只列前 50 条，超出时提示剩余条数。
+        repo.changes && repo.changes.length > 0
+          ? h('div', null,
+              h('div', { className: 'sawb-meta' }, t('changesTitle', { n: repo.changeTotal || repo.changes.length })),
+              h('ul', { className: 'sawb-change-list' },
+                repo.changes.slice(0, 8).map(change => h('li', { key: change.path },
+                  h('span', { className: 'sawb-change-code' }, change.code),
+                  h('span', { className: 'sawb-change-path', title: change.path }, change.path)))),
+              repo.changesTruncated
+                ? h('div', { className: 'sawb-meta' }, t('changesTruncated', { n: Math.max(0, (repo.changeTotal || 0) - repo.changes.length) }))
+                : null,
+              repo.diffStat ? h('pre', { className: 'sawb-diffstat' }, repo.diffStat) : null)
+          : null,
         repo.commits && repo.commits.length > 0
           ? h('div', null,
               h('div', { className: 'sawb-meta' }, t('commits')),
@@ -930,7 +954,7 @@ window.__ModuleLoader__.load({
                       h('h2', { className: 'sawb-detail-title' }, doc.data.path.split('/').pop()),
                       badge(doc.data.path, 'muted'),
                       h('span', { className: 'sawb-spacer' }),
-                      doc.data.editable && !doc.data.tooLarge
+                      doc.data.isDoc && doc.data.editable && !doc.data.tooLarge
                         ? (edit.on
                             ? h(React.Fragment, null,
                                 edit.notice ? h(Notice, { tone: edit.error ? 'error' : undefined }, edit.notice) : null,
@@ -969,8 +993,12 @@ window.__ModuleLoader__.load({
                         : h(React.Fragment, null,
                             h('div', { className: 'sawb-banner' },
                               badge(t('previewMode'), 'muted'),
-                              h('span', { className: 'sawb-meta' }, t('docsReadOnlyHint'))),
-                            h('div', { className: 'sawb-panel' }, h(Markdown, { blocks: doc.data.blocks }))))))
+                              h('span', { className: 'sawb-meta' }, doc.data.isDoc ? t('docsReadOnlyHint') : t('docReadOnlyHint'))),
+                            // Markdown 走块渲染；其他文档（json/yaml/csv/txt/toml）走只读代码视图，
+                            // 有 shiki tokens 就高亮，没有就由 CodeViewLines 回退纯文本。
+                            doc.data.isDoc
+                              ? h('div', { className: 'sawb-panel' }, h(Markdown, { blocks: doc.data.blocks }))
+                              : h('div', { className: 'sawb-code-wrap' }, h(CodeViewLines, { text: doc.data.text, tokens: doc.data.tokens }))))))
       }
 
       if (route.kind === 'repos') {

@@ -16,7 +16,9 @@
   "confirmSave": "Confirm save?",
   "dirCount": "{n} dirs",
   "dirty": "{n} uncommitted",
-  "docFile": "Markdown document",
+  "changesTitle": "{n} changed files",
+  "changesTruncated": "{n} more changes not shown (max 50).",
+  "docFile": "Document file",
   "docsCount": "{n} docs",
   "docsRepoCount": "{n} repos",
   "docsRepoHint": "Pick a repository, then expand its docs by folder.",
@@ -42,7 +44,7 @@
   "navDocs": "Docs",
   "navRepos": "Repos",
   "navWorkspaces": "Workspaces",
-  "noDocs": "No readable Markdown documents.",
+  "noDocs": "No readable documents.",
   "noRepos": "No repository available.",
   "notEditable": "This file is not editable (git mode, binary, too large or non-text).",
   "openRepo": "Browse repository",
@@ -86,5 +88,6 @@
   "editHint": "Tab inserts two spaces; Ctrl/Cmd+Z uses the native undo stack.",
   "previewMode": "Preview",
   "docsReadOnlyHint": "Rendered preview; click \"Edit source\" to change the Markdown.",
+  "docReadOnlyHint": "Read-only preview; Markdown can be edited via \"Edit source\", other types are view-only.",
   "saving": "Saving…"
 }

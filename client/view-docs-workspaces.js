@@ -126,7 +126,7 @@ function DocsView({ t, section, onSection }) {
                   h('h2', { className: 'sawb-detail-title' }, doc.data.path.split('/').pop()),
                   badge(doc.data.path, 'muted'),
                   h('span', { className: 'sawb-spacer' }),
-                  doc.data.editable && !doc.data.tooLarge
+                  doc.data.isDoc && doc.data.editable && !doc.data.tooLarge
                     ? (edit.on
                         ? h(React.Fragment, null,
                             edit.notice ? h(Notice, { tone: edit.error ? 'error' : undefined }, edit.notice) : null,
@@ -165,8 +165,12 @@ function DocsView({ t, section, onSection }) {
                     : h(React.Fragment, null,
                         h('div', { className: 'sawb-banner' },
                           badge(t('previewMode'), 'muted'),
-                          h('span', { className: 'sawb-meta' }, t('docsReadOnlyHint'))),
-                        h('div', { className: 'sawb-panel' }, h(Markdown, { blocks: doc.data.blocks }))))))
+                          h('span', { className: 'sawb-meta' }, doc.data.isDoc ? t('docsReadOnlyHint') : t('docReadOnlyHint'))),
+                        // Markdown 走块渲染；其他文档（json/yaml/csv/txt/toml）走只读代码视图，
+                        // 有 shiki tokens 就高亮，没有就由 CodeViewLines 回退纯文本。
+                        doc.data.isDoc
+                          ? h('div', { className: 'sawb-panel' }, h(Markdown, { blocks: doc.data.blocks }))
+                          : h('div', { className: 'sawb-code-wrap' }, h(CodeViewLines, { text: doc.data.text, tokens: doc.data.tokens }))))))
   }
 
   if (route.kind === 'repos') {
