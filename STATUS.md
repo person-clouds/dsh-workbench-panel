@@ -45,6 +45,31 @@ npm_config_cache=/tmp/npm-cache npm pack --dry-run
 cd /home/zh/www && ./scripts/check.sh --repo dsh-workbench-panel
 ```
 
+## 进行中（2026-11-29，未提交）
+
+按 [`FIX-BACKLOG-dsh-plugins.md`](/home/zh/www/personalCloud/bugfix/FIX-BACKLOG-dsh-plugins.md) 第 4 条整改，工作区有未提交改动；上一轮因单轮步数硬线中断，**仓库当前未通过完整验证**。
+
+已完成：
+
+- `lib/repos.js`：`DOC_EXTS` 扩为 `.md/.markdown/.json/.yaml/.yml/.csv/.txt/.toml`；`repoInfo` 新增逐文件 `changes`（`git status --porcelain=v1 -z`，重命名跳过、上限 50 条）、`changeTotal`、`changesTruncated`、`diffStat`（`git diff --stat`，截断 20 行并保留汇总）；删除死代码 `repoSessionPage`、`REPO_SESSION_SORTS`、`repoSessionValue`、`repoContains`。
+- `lib/sessions.js`：删除死代码 `sessionCatalog` 及私有辅助 `recordFromSession`/`projectedTitle`（全仓已无引用；`lib/list.js` 的 `matchesArchived` 保留）。
+- `package.json`：`description` 改为「三页签查看工作区、仓库改动与文档内容…逐文件 git 状态与 diff 摘要」。
+- `client/view-docs-workspaces.js`：非 Markdown 预览改走只读 `CodeViewLines`。
+
+待完成（下一步按此顺序）：
+
+- [ ] 核对 `client/view-docs-workspaces.js:152` 的 badge 条件与 `:173` 附近括号（上轮 edit 被中断，**可能有语法错误**）；
+- [ ] `client/view-repos.js` 的 `RepoCard` 展示逐文件 status 与 `diffStat`，遵守 `changesTruncated` 提示；
+- [ ] `client/tokens.js` + `locale/zh.json` + `locale/en.json` 三处同步新增 `docReadOnlyHint`/`changesTitle`/`changesTruncated`，`docFile`/`noDocs` 去掉 Markdown 专属措辞；
+- [ ] `test/repos.test.mjs` 更新 `docsIndex` 预期（`.txt`/`.json` 入索引），新增 `changes`/`diffStat` 与无 git 降级用例；
+- [ ] `npm run build:client` 重新生成仓根 `client.js`（禁手改）；
+- [ ] 三页签定位写进 `README.md`、`README.en.md`；本文件 `0.2.0 能力` 表同步；
+- [ ] 跑 `npm test` 与 `cd /home/zh/www && ./scripts/check.sh --repo dsh-workbench-panel`，通过后再提交。
+
+已查证结论：
+
+- `POST /dsh-workbench-panel/api/archive` **无外部调用方**（`dsh-workbench/index.js:401` 是旧仓独立端点，不调用本插件）。处置：保留端点，不新增会话 UI。
+
 待完成（需用户环境）：
 
 - [ ] web profile 安装 link 并重启 `dsh web`，实测三页签、搜索、高亮、编辑保存/撤销与 `☰ 文件` 面板；
