@@ -1,7 +1,7 @@
 # STATUS — dsh-workbench-panel
 
 - 更新时间：2026-11-29
-- 版本：`0.2.0`（本地开发中，按 `PLAN-dsh-workbench-panel-ide.md` 实施；npm `latest` 仍是只读的 `0.1.1`，发版由用户确认后执行）
+- 版本：`0.2.0`（本地已实现并通过 link 灰度验收，按 `PLAN-dsh-workbench-panel-ide.md` 完成；npm `latest` 仍是只读的 `0.1.1`，发版由用户确认后执行）
 - 一句话：DSH 可看可改工作台，三页签查看工作区、Markdown 文档与仓库代码（面板不展示会话），支持仓库内搜索、语法高亮、单文件编辑（`writeEnabled`）与显式归档会话。
 - 位置：`/home/zh/www/dsh-workbench-panel`；包名 `dsh-workbench-panel`；公开仓 <https://github.com/person-clouds/dsh-workbench-panel>。
 - 计划：[`PLAN-dsh-workbench-panel-ide.md`](/home/zh/www/personalCloud/plans/doc/PLAN-dsh-workbench-panel-ide.md)、[`PLAN-dsh-workbench-panel.md`](/home/zh/www/personalCloud/plans/doc/PLAN-dsh-workbench-panel.md)、[`SPEC.md`](/home/zh/www/dsh-workbench-panel/SPEC.md)
@@ -68,3 +68,7 @@ cd /home/zh/www && ./scripts/check.sh --repo dsh-workbench-panel
 - [ ] 本机灰度观察 1 天后，按 [`PUBLISHING.md`](/home/zh/www/dsh-workbench-panel/PUBLISHING.md) 发布 `0.2.0`（npm / GitHub Release / 市场条目同批）；
 - [x] npm 发布 `0.1.0`、`0.1.1`（2026-11-22，`npm view dsh-workbench-panel version` = `0.1.1`）；安装命令 `dsh plugin --profile web add dsh-workbench-panel`；
 - [x] 建仓满 24 小时后按 `PUBLISHING.md` 提交市场 PR：<https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/18074>（2026-11-23，单文件 diff）。
+
+## 2026-11-29 状态口径收口
+
+按 [`FIX-BACKLOG-dsh-plugins.md`](/home/zh/www/personalCloud/bugfix/FIX-BACKLOG-dsh-plugins.md) 第 6 条收口：本包 0.2.0 代码与浏览器验收均已完成，STATUS 原先「本地开发中」的表述与 `PLAN-dsh-workbench-panel-ide.md` 的 `done` 不一致，现统一为「本地已实现、未发布」；剩余动作只有发布（需用户 2FA），不是开发未完成。
