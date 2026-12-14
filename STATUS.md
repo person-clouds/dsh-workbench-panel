@@ -1,10 +1,16 @@
 # STATUS — dsh-workbench-panel
 
-- 更新时间：2026-11-29
-- 版本：`0.2.0`（本地已实现并通过 link 灰度验收，按 `PLAN-dsh-workbench-panel-ide.md` 完成；npm `latest` 仍是只读的 `0.1.1`，发版由用户确认后执行）
+- 更新时间：2026-12-14
+- 版本：`0.3.0`（DSH 0.3 兼容，待发布；`0.2.0` 未发布，随本版首次发布）
 - 一句话：DSH 可看可改工作台，三页签查看工作区、Markdown 文档与仓库代码（面板不展示会话），支持仓库内搜索、语法高亮、单文件编辑（`writeEnabled`）与显式归档会话。
 - 位置：`/home/zh/www/dsh-workbench-panel`；包名 `dsh-workbench-panel`；公开仓 <https://github.com/person-clouds/dsh-workbench-panel>。
 - 计划：[`PLAN-dsh-workbench-panel-ide.md`](/home/zh/www/personalCloud/plans/doc/PLAN-dsh-workbench-panel-ide.md)、[`PLAN-dsh-workbench-panel.md`](/home/zh/www/personalCloud/plans/doc/PLAN-dsh-workbench-panel.md)、[`SPEC.md`](/home/zh/www/dsh-workbench-panel/SPEC.md)
+- 兼容：DSH `0.2.2-rc.5` 与 `0.3.0-rc.2`。
+
+## 2026-12-14 DSH 0.3 兼容（0.3.0）
+
+- 0.3 移除 host `connection` 服务：`inject` 收窄为 `['webServer']`，来源校验改为可选读取 `ctx.get('connection')`，0.3 由路由默认 `auth: required` 兜底；补 0.3 用例。
+- 双版本验证：0.3 灰度面板接口 200、面板正常；0.2 隔离加载新代码无回归；`npm test` 51/51。
 
 ## 0.2.0 能力
 
