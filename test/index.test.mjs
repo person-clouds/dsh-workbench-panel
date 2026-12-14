@@ -67,7 +67,7 @@ function fakeContext(options = {}) {
   const ctx = {
     logger: { info() {}, warn() {}, error() {} },
     effect: (factory) => factory(),
-    get: (key) => ({ workspaceRegistry: registry, sessionQuery: undefined, sessionProjectionCache: undefined, sessions: undefined })[key],
+    get: (key) => ({ workspaceRegistry: registry, sessionQuery: undefined, sessionProjectionCache: undefined, sessions: undefined, connection: options.rejection ? { requestRejection: options.rejection } : undefined })[key],
     webServer: { register: (route) => { routes.push(route); return () => {} } },
     connection: { requestRejection: options.rejection },
   }
@@ -162,6 +162,13 @@ test('连接层拒绝时直接返回 401', async () => {
   assert.equal(res.status, 401)
   assert.equal(String(res.headers['content-type']), 'text/plain; charset=utf-8')
   assert.equal(res.body, 'unauthorized')
+})
+
+test('0.3 没有 connection 服务时不抛错，交由 webServer 路由鉴权兜底', async () => {
+  const { ctx, routes } = fakeContext()
+  apply(ctx, new Config({}))
+  const res = await handle(routes[0], request('/dsh-workbench-panel/api?view=workspaces'))
+  assert.equal(res.status, 200)
 })
 
 test('workspaces 视图在空仓库表下返回空列表', async () => {
